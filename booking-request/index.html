@@ -70,6 +70,8 @@
       $('result').classList.add('hidden');
     }
     $('mode').addEventListener('change', updateBookingMode);
+    const requestedMode = new URLSearchParams(location.search).get('mode');
+    if (requestedMode === 'device') $('mode').value = 'device';
     updateBookingMode();
     $('service').addEventListener('change', () => {
       const advanced = $('service').value === 'Advanced Fascia Release';
